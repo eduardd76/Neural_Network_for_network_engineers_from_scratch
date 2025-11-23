@@ -1,0 +1,30 @@
+{
+  "name": "nn-from-scratch-app",
+  "version": "1.0.0",
+  "description": "Interactive learning platform for neural networks from scratch",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev:api\" \"npm run dev:web\"",
+    "dev:web": "cd apps/web && npm run dev",
+    "dev:api": "cd apps/api && python -m uvicorn main:app --reload --port 8000",
+    "build": "npm run build:web",
+    "build:web": "cd apps/web && npm run build",
+    "test": "npm run test:packages && npm run test:api",
+    "test:packages": "cd packages && npm test",
+    "test:api": "cd apps/api && pytest",
+    "docker:up": "docker-compose -f infra/docker-compose.yml up",
+    "docker:down": "docker-compose -f infra/docker-compose.yml down",
+    "setup": "npm install && cd apps/web && npm install && cd ../../apps/api && pip install -r requirements.txt"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  }
+}
